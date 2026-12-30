@@ -25,6 +25,21 @@ If you want to install a package in the active environment explicitly:
 conda install -n create-agent <package-name>
 ```
 
+### Model providers
+
+| Provider | Install | Auth |
+| --- | --- | --- |
+| Bedrock (default) | `pip install strands-agents` | AWS credentials configured |
+| Anthropic | `pip install "strands-agents[anthropic]"` | `ANTHROPIC_API_KEY` |
+| OpenAI | `pip install "strands-agents[openai]"` | `OPENAI_API_KEY` |
+| Ollama (local) | `pip install "strands-agents[ollama]"` | None, runs on your machine |
+
+To install all of them at once:
+
+```bash
+pip install -r requirements.txt
+```
+
 ## 3. Install AWS CLI
 
 Official docs:
