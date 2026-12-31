@@ -1,5 +1,6 @@
 import logging
 
+import boto3
 from strands import Agent
 from strands.models import BedrockModel
 
@@ -13,8 +14,7 @@ logging.basicConfig(
 # Use AWS CLI profile and Bedrock region explicitly to avoid stale/invalid credentials
 model = BedrockModel(
     model_id="us.amazon.nova-lite-v1:0",
-    profile_name="my-agent",
-    region_name="us-east-1",
+    boto_session=boto3.Session(profile_name="my-agent", region_name="us-east-1"),
 )
 
 agent = Agent(

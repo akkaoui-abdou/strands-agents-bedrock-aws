@@ -27,6 +27,8 @@ conda install -n create-agent <package-name>
 
 ### Model providers
 
+See the [Strands model providers documentation](https://strandsagents.com/docs/user-guide/sdk/model-providers/) for setup details.
+
 | Provider | Install | Auth |
 | --- | --- | --- |
 | Bedrock (default) | `pip install strands-agents` | AWS credentials configured |
@@ -194,6 +196,23 @@ Prefer one of these methods instead:
 - environment variables
 - IAM roles attached to the runtime environment
 
-## 6. Next steps
+## 6. FastAPI streaming
+
+Start the server from the project folder:
+
+```bash
+pip install -r requirements.txt
+uvicorn fastapi_streaming:app --reload
+```
+
+Then, in a second terminal, send a prompt to `/stream`:
+
+```bash
+curl -N -X POST http://localhost:8000/stream -H "Content-Type: application/json" -d '{"prompt": "What is 1024 * 768?"}'
+```
+
+`-N` turns off curl's buffering, so the response prints as it arrives.
+
+## 7. Next steps
 
 Once the environment and AWS credentials are configured, you can run your agent and connect it to AWS services such as S3.
